@@ -1,0 +1,6 @@
+numpy>=1.26.0
+scipy>=1.11.3
+matplotlib>=3.8.0
+jupyter>=1.1.1
+ipython>=8.16.0
+soundfile>=0.14.0

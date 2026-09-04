@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos originais da raiz mantidos localmente (os códigos oficiais estão em aula-01/ e aula-02/)
+/pratica1.ipynb
+/pratica2.ipynb
+/pratica2_corrigida.py
+
+# Roteiros e guias em PDF (mantidos apenas localmente)
+*.pdf
