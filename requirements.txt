@@ -4,3 +4,4 @@ matplotlib>=3.8.0
 jupyter>=1.1.1
 ipython>=8.16.0
 soundfile>=0.14.0
+PyWavelets>=1.9.0
