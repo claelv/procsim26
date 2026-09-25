@@ -10,6 +10,7 @@ Repositório contendo os códigos e arquivos utilizados nas aulas práticas da d
 - **Aula 02** — *Amostragem, Reconstrução e Aliasing no Domínio da Frequência*
 - **Aula 03** — *Transformada z, Estabilidade, Filtros Inversos e Aproximações FIR*
 - **Aula 04** — *DFT e DCT: Resolução Espectral, Zero-Padding e Compressão de Sinais 1-D e 2-D*
+- **Aula 05** — *Transformada Wavelet Discreta: Códigos de Hadamard, DWT Multirresolução e Denoising*
 
 ---
 
@@ -23,6 +24,7 @@ Para executar os códigos e reproduzir todos os experimentos, são necessários:
 - Matplotlib
 - Jupyter Notebook / JupyterLab
 - SoundFile
+- PyWavelets (pywt)
 
 As dependências com versões testadas estão descritas no arquivo `requirements.txt`.
 
@@ -104,6 +106,24 @@ O notebook contém os gráficos integrados, formulações matemáticas completas
 
 ---
 
+### Execução da Aula 05 (Transformadas de Wavelets)
+
+#### Opção A: Execução direta via script Python
+```bash
+cd aula-05
+python codigo/pratica5.py
+```
+O script executará todos os blocos das 4 questões e salvará automaticamente todos os gráficos na pasta `resultados/`.
+
+#### Opção B: Execução interativa via Jupyter Notebook
+```bash
+cd aula-05
+jupyter notebook codigo/pratica5.ipynb
+```
+O notebook contém os gráficos integrados, formulações matemáticas completas (incluindo a modelagem analítica de CDMA com códigos de Hadamard e degradação por distorção), visualizações dos bancos de filtros e discussões detalhadas sobre multirresolução e denoising.
+
+---
+
 ## Organização das Pastas
 
 A estrutura do repositório segue rigorosamente a recomendação do Guia de Aulas Práticas:
@@ -151,19 +171,35 @@ procsim26/
 │       ├── q5_audio_filtrado.png     # Espectros do áudio processado com filtros pente
 │       ├── q6_recuperacao_q4.png     # Filtros inversos com polos sobre o círculo unitário
 │       └── q7_fir_aproximacao.png    # Análise de SNR vs. ordem N em aproximações FIR
-└── aula-04/
+├── aula-04/
+│   ├── codigo/
+│   │   ├── pratica4.ipynb            # Notebook documentado e executado
+│   │   └── pratica4.py               # Script modular de execução direta
+│   ├── dados/
+│   │   ├── handel.wav                # Áudio para análise de compressão 1-D
+│   │   └── sosias.jpg                # Imagem para análise e compressão 2-D
+│   └── resultados/
+│       ├── q1_dtft_dft.png           # Amostragem espectral da DTFT via DFT
+│       ├── q2_resolucao_zeropadding.png # Resolução espectral física vs. zero-padding
+│       ├── q3_compressao_1d.png      # Compactação de energia e compressão 1-D (DCT vs. DFT)
+│       ├── q4_energia_dct_2d.png     # Análise de energia 2-D da DCT na imagem sosias.jpg
+│       └── q5_compressao_blocos.png  # Compressão de imagens em blocos L x L (padrão JPEG)
+└── aula-05/
     ├── codigo/
-    │   ├── pratica4.ipynb            # Notebook documentado e executado
-    │   └── pratica4.py               # Script modular de execução direta
+    │   ├── pratica5.ipynb            # Notebook documentado e executado
+    │   └── pratica5.py               # Script modular de execução direta
     ├── dados/
-    │   ├── handel.wav                # Áudio para análise de compressão 1-D
-    │   └── sosias.jpg                # Imagem para análise e compressão 2-D
+    │   └── leleccum.mat              # Sinal de consumo de energia elétrica
     └── resultados/
-        ├── q1_dtft_dft.png           # Amostragem espectral da DTFT via DFT
-        ├── q2_resolucao_zeropadding.png # Resolução espectral física vs. zero-padding
-        ├── q3_compressao_1d.png      # Compactação de energia e compressão 1-D (DCT vs. DFT)
-        ├── q4_energia_dct_2d.png     # Análise de energia 2-D da DCT na imagem sosias.jpg
-        └── q5_compressao_blocos.png  # Compressão de imagens em blocos L x L (padrão JPEG)
+        ├── q1_cdma_hadamard.png      # Matriz de Hadamard, códigos dos usuários e sinais espalhados
+        ├── q1_sinal_recebido_awgn.png# Sinal composto recebido no canal AWGN no tempo e na frequência
+        ├── q1_ber_awgn.png           # Curva BER vs. variância do ruído AWGN no canal CDMA
+        ├── q1_ber_distorcao.png      # Curva BER vs. variância de distorção do código no receptor
+        ├── q3_onda_nao_estacionaria.png # Sinal não estacionário de teste e filtros da wavelet bior4.4
+        ├── q3_dwt_bior44.png         # Decomposição DWT em 5 níveis com wavelet bior4.4
+        ├── q4_sinal_espectro_leleccum.png # Sinal de consumo elétrico e densidade espectral
+        ├── q4_dwt_db4.png            # Decomposição DWT em 5 níveis com wavelet db4
+        └── q4_denoising_wavelet_vs_dft.png # Comparação de denoising: DWT (VisuShrink) vs. DFT
 ```
 
 ---
@@ -192,6 +228,13 @@ procsim26/
 3. **Compressão 1-D (DCT vs. DFT):** A extensão par implícita da DCT elimina as descontinuidades de borda periódica que degradam a DFT, resultando em compactação de energia superior. Para reter $90\%$ da energia de `handel.wav`, a DCT requer apenas $12.36\%$ dos coeficientes (taxa de compressão $8.09\times$), enquanto a DFT necessita de $15.95\%$ dos coeficientes (e exige o dobro de memória devido à representação em números complexos).
 4. **Concentração de Energia da DCT 2-D:** Em imagens naturais como `sosias.jpg`, a alta correlação espacial faz com que o coeficiente DC sozinho concentre mais de $50\%$ da energia total e apenas $30$ coeficientes ($0.004\%$ de $804.000$ pixels) concentrem $90\%$ da energia.
 5. **Compressão em Blocos (Modelo JPEG):** A subdivisão em blocos de $8 \times 8$ preserva detalhes locais e bordas com $\text{PSNR} \approx 26.92\text{ dB}$ retendo apenas $2.57\%$ dos coeficientes ($38.9\times$ de compressão). Aumentar o bloco para $64 \times 64$ gera borramento (*blurring*) e oscilações ao redor de contornos (*ringing*), enquanto compressões extremas com $r=50\%$ em $8 \times 8$ evidenciam artefatos de blocagem (*blocking artifacts*).
+
+### Aula 05 — Transformadas de Wavelets e CDMA
+1. **Multiplexação CDMA e Ortogonalidade de Hadamard:** A utilização de sequências ortogonais de Hadamard de comprimento $N_c = 8$ permite a transmissão síncrona simultânea de múltiplos usuários na mesma faixa espectral. Em canal ideal livre de ruído, a interferência de acesso múltiplo (MAI) é estritamente nula. O espalhamento espectral fornece um ganho de processamento $G_p = 8$ ($9.03\text{ dB}$), que reduz a variância do ruído Gaussiano branco na correlação por um fator de $8$, fazendo com que a BER siga rigorosamente a função analítica $P_e = Q(\sqrt{8/\sigma^2})$.
+2. **Degradação por Distorção de Código:** Quando a sequência de espalhamento sofre perturbação estocástica aditiva Gaussiana $\hat{\mathbf{C}} = \mathbf{C} + \mathbf{W}$, a ortogonalidade entre os usuários é perdida, reintroduzindo a interferência de acesso múltiplo. A derivação teórica demonstra que a variância efetiva do ruído na variável de decisão de cada usuário passa a valer $\sigma_{\eta}^2 = \frac{3}{8}\sigma^2$, resultando na BER teórica $P_e = Q\left(\sqrt{\frac{8}{3\sigma^2}}\right)$, perfeitamente confirmada pela simulação de Monte Carlo.
+3. **Limitação de Heisenberg-Gabor e Resolução Multiescala:** Ao contrário da Transformada de Fourier tradicional (que descarta a informação temporal) e da STFT (que fixa uma janela rígida no plano tempo-frequência pelo limite de Heisenberg $\Delta t \cdot \Delta \omega \ge 1/2$), a Transformada Wavelet Discreta (DWT) emprega janelas com suporte temporal estreito para altas frequências e suporte temporal amplo para baixas frequências, mapeando sinais não-estacionários de forma multirresolução.
+4. **Localização Temporal em Decomposição DWT (bior4.4):** A análise multirresolução de Mallat com o banco de filtros da wavelet biorretogonal CDF 9/7 (`bior4.4`) em 5 níveis isola de forma desacoplada transitórios de alta frequência (pulsos impulsivos) nos primeiros níveis de detalhe ($D_1$ e $D_2$), enquanto as senoides e variações de baixa frequência concentram-se nas escalas mais grosseiras ($D_4, D_5$ e $A_5$).
+5. **Denoising por Wavelet (VisuShrink) vs. Corte na DFT:** No sinal de medição de consumo elétrico `leleccum.mat`, a aplicação do limiar universal de Donoho-Johnstone ($\lambda = \hat{\sigma}\sqrt{2\ln N}$) com limiarização suave (*soft thresholding*) sobre a base Daubechies-4 (`db4`) remove o ruído aditivo de fundo e preserva integralmente as bordas e picos acentuados de demanda. A filtragem comparativa por truncamento espectral na DFT atenua picos verdadeiros e gera artefatos oscilatórios espúrios (fenômeno de Gibbs) no domínio do tempo.
 
 ---
 
