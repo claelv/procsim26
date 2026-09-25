@@ -9,6 +9,7 @@ Repositório contendo os códigos e arquivos utilizados nas aulas práticas da d
 - **Aula 01** — *Sinais e Sistemas no Domínio do Tempo*
 - **Aula 02** — *Amostragem, Reconstrução e Aliasing no Domínio da Frequência*
 - **Aula 03** — *Transformada z, Estabilidade, Filtros Inversos e Aproximações FIR*
+- **Aula 04** — *DFT e DCT: Resolução Espectral, Zero-Padding e Compressão de Sinais 1-D e 2-D*
 
 ---
 
@@ -85,6 +86,24 @@ O notebook contém os gráficos integrados, formulações matemáticas completas
 
 ---
 
+### Execução da Aula 04 (DFT e DCT)
+
+#### Opção A: Execução direta via script Python
+```bash
+cd aula-04
+python codigo/pratica4.py
+```
+O script executará todos os blocos das 5 questões e salvará automaticamente todos os gráficos na pasta `resultados/`.
+
+#### Opção B: Execução interativa via Jupyter Notebook
+```bash
+cd aula-04
+jupyter notebook codigo/pratica4.ipynb
+```
+O notebook contém os gráficos integrados, formulações matemáticas completas, reprodutores de áudio para cada sinal comprimido e discussões aprofundadas dos resultados.
+
+---
+
 ## Organização das Pastas
 
 A estrutura do repositório segue rigorosamente a recomendação do Guia de Aulas Práticas:
@@ -118,20 +137,33 @@ procsim26/
 │       ├── q8_reconstrucao.png       # Comparação de reconstrução: Sinc vs. ZOH
 │       ├── q9_espectros_h_taca.png   # Espectros da resposta ao impulso e da taça
 │       └── q10_espectros_respostas.png # Espectros das respostas por convolução acústica
-└── aula-03/
+├── aula-03/
+│   ├── codigo/
+│   │   ├── pratica3.ipynb            # Notebook documentado e executado
+│   │   └── pratica3.py               # Script modular de execução direta
+│   ├── dados/
+│   │   └── handel.wav                # Trecho do coro 'Messiah' de Handel
+│   └── resultados/
+│       ├── q1_freq_pz.png            # Polos, zeros e resposta em frequência de H1(z)
+│       ├── q2_audio_espectro.png     # Efeito temporal e espectral da filtragem de áudio
+│       ├── q3_recuperacao.png        # Projeto do filtro inverso e recuperação de áudio
+│       ├── q4_sistemas_comb.png      # Respostas em frequência e polos/zeros de filtros pente
+│       ├── q5_audio_filtrado.png     # Espectros do áudio processado com filtros pente
+│       ├── q6_recuperacao_q4.png     # Filtros inversos com polos sobre o círculo unitário
+│       └── q7_fir_aproximacao.png    # Análise de SNR vs. ordem N em aproximações FIR
+└── aula-04/
     ├── codigo/
-    │   ├── pratica3.ipynb            # Notebook documentado e executado
-    │   └── pratica3.py               # Script modular de execução direta
+    │   ├── pratica4.ipynb            # Notebook documentado e executado
+    │   └── pratica4.py               # Script modular de execução direta
     ├── dados/
-    │   └── handel.wav                # Trecho do coro 'Messiah' de Handel
+    │   ├── handel.wav                # Áudio para análise de compressão 1-D
+    │   └── sosias.jpg                # Imagem para análise e compressão 2-D
     └── resultados/
-        ├── q1_freq_pz.png            # Polos, zeros e resposta em frequência de H1(z)
-        ├── q2_audio_espectro.png     # Efeito temporal e espectral da filtragem de áudio
-        ├── q3_recuperacao.png        # Projeto do filtro inverso e recuperação de áudio
-        ├── q4_sistemas_comb.png      # Respostas em frequência e polos/zeros de filtros pente
-        ├── q5_audio_filtrado.png     # Espectros do áudio processado com filtros pente
-        ├── q6_recuperacao_q4.png     # Filtros inversos com polos sobre o círculo unitário
-        └── q7_fir_aproximacao.png    # Análise de SNR vs. ordem N em aproximações FIR
+        ├── q1_dtft_dft.png           # Amostragem espectral da DTFT via DFT
+        ├── q2_resolucao_zeropadding.png # Resolução espectral física vs. zero-padding
+        ├── q3_compressao_1d.png      # Compactação de energia e compressão 1-D (DCT vs. DFT)
+        ├── q4_energia_dct_2d.png     # Análise de energia 2-D da DCT na imagem sosias.jpg
+        └── q5_compressao_blocos.png  # Compressão de imagens em blocos L x L (padrão JPEG)
 ```
 
 ---
@@ -153,6 +185,13 @@ procsim26/
 4. **Filtros Pente Paramétricos:** Para $H(z) = \frac{1 - z^{-L}}{1 - a z^{-L}}$, os $L$ zeros situam-se exatamente sobre o círculo unitário ($z_k = e^{j 2\pi k/L}$) e os polos em $p_k = a^{1/L} e^{j 2\pi k/L}$. O atraso $L$ determina a quantidade de nulos na banda base, enquanto $a \to 1$ aproxima os polos dos zeros, estreitando os vales de atenuação (*notches*).
 5. **Inversão com Polos no Círculo Unitário:** O filtro inverso $H_{inv}(z) = \frac{1 - a z^{-L}}{1 - z^{-L}}$ possui polos sobre o círculo unitário ($|p|=1$), sendo marginalmente estável. Em simulação matemática livre de ruído, o cancelamento analítico polo-zero permite recuperação quase exata ($\text{SNR} > 280\text{ dB}$). Todavia, em condições reais com ruído de quantização ou ruído aditivo, o ganho infinito nas frequências nulas causaria instabilidade severa.
 6. **Aproximações FIR Truncadas:** A truncagem temporal da resposta ao impulso de $H_{inv1}(z)$ (polos estáveis) decai geometricamente para zero, garantindo aumento linear da SNR em dB com o aumento de $N$ (superando $68\text{ dB}$ em $N=100$). Para o filtro pente (polos no círculo unitário), a resposta ao impulso teórica não decai, de modo que o truncamento FIR retém erro residual constante e a SNR permanece estagnada ($\approx 11.8\text{ dB}$), demonstrando a dificuldade intrínseca de equalização FIR para sistemas com nulos no círculo unitário.
+
+### Aula 04 — DFT e DCT
+1. **Amostragem Espectral da DTFT via DFT:** A DFT avalia a DTFT contínua em $N$ pontos uniformemente distribuídos em $[-\pi, \pi)$. O aumento de $N$ via preenchimento com zeros (*zero-padding*) no tempo atua como uma interpolação por funções Sinc no domínio da frequência, delineando com alta fidelidade o formato analítico da DTFT sem adicionar nova informação temporal.
+2. **Resolução Física vs. Zero-Padding:** Para distinguir duas componentes senoidais próximas separadas por $\Delta f = 0.1\text{ Hz}$ com $f_s = 10\text{ Hz}$, é necessária uma duração de observação temporal de no mínimo $10\text{ s}$ ($N \ge 100$ amostras). Com 64 amostras ($6.4\text{ s}$), as senoides caem no mesmo lobo espectral e o *zero-padding* apenas suaviza o lobo sem separá-las. Com 128 amostras reais ($12.8\text{ s}$), os dois picos em $1.0\text{ Hz}$ e $1.1\text{ Hz}$ são resolvidos com nitidez.
+3. **Compressão 1-D (DCT vs. DFT):** A extensão par implícita da DCT elimina as descontinuidades de borda periódica que degradam a DFT, resultando em compactação de energia superior. Para reter $90\%$ da energia de `handel.wav`, a DCT requer apenas $12.36\%$ dos coeficientes (taxa de compressão $8.09\times$), enquanto a DFT necessita de $15.95\%$ dos coeficientes (e exige o dobro de memória devido à representação em números complexos).
+4. **Concentração de Energia da DCT 2-D:** Em imagens naturais como `sosias.jpg`, a alta correlação espacial faz com que o coeficiente DC sozinho concentre mais de $50\%$ da energia total e apenas $30$ coeficientes ($0.004\%$ de $804.000$ pixels) concentrem $90\%$ da energia.
+5. **Compressão em Blocos (Modelo JPEG):** A subdivisão em blocos de $8 \times 8$ preserva detalhes locais e bordas com $\text{PSNR} \approx 26.92\text{ dB}$ retendo apenas $2.57\%$ dos coeficientes ($38.9\times$ de compressão). Aumentar o bloco para $64 \times 64$ gera borramento (*blurring*) e oscilações ao redor de contornos (*ringing*), enquanto compressões extremas com $r=50\%$ em $8 \times 8$ evidenciam artefatos de blocagem (*blocking artifacts*).
 
 ---
 
