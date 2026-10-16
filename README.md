@@ -11,6 +11,7 @@ Repositório contendo os códigos e arquivos utilizados nas aulas práticas da d
 - **Aula 03** — *Transformada z, Estabilidade, Filtros Inversos e Aproximações FIR*
 - **Aula 04** — *DFT e DCT: Resolução Espectral, Zero-Padding e Compressão de Sinais 1-D e 2-D*
 - **Aula 05** — *Transformada Wavelet Discreta: Códigos de Hadamard, DWT Multirresolução e Denoising*
+- **Aula 06** — *Projeto de Filtros IIR: Biquads, Cascata, Paralelo, Quantização e Filtragem de Áudio*
 
 ---
 
@@ -124,6 +125,24 @@ O notebook contém os gráficos integrados, formulações matemáticas completas
 
 ---
 
+### Execução da Aula 06 (Projeto de Filtros IIR)
+
+#### Opção A: Execução direta via script Python
+```bash
+cd aula-06
+python codigo/pratica6.py
+```
+O script executará todos os blocos das 5 questões e salvará automaticamente todos os gráficos na pasta `resultados/`.
+
+#### Opção B: Execução interativa via Jupyter Notebook
+```bash
+cd aula-06
+jupyter notebook codigo/pratica6.ipynb
+```
+O notebook contém os gráficos integrados, formulações matemáticas completas (projeto de biquads, análise de sensibilidade e estabilidade sob quantização em ponto fixo), reprodutores interativos de áudio e discussões aprofundadas.
+
+---
+
 ## Organização das Pastas
 
 A estrutura do repositório segue rigorosamente a recomendação do Guia de Aulas Práticas:
@@ -184,22 +203,38 @@ procsim26/
 │       ├── q3_compressao_1d.png      # Compactação de energia e compressão 1-D (DCT vs. DFT)
 │       ├── q4_energia_dct_2d.png     # Análise de energia 2-D da DCT na imagem sosias.jpg
 │       └── q5_compressao_blocos.png  # Compressão de imagens em blocos L x L (padrão JPEG)
-└── aula-05/
+├── aula-05/
+│   ├── codigo/
+│   │   ├── pratica5.ipynb            # Notebook documentado e executado
+│   │   └── pratica5.py               # Script modular de execução direta
+│   ├── dados/
+│   │   └── leleccum.mat              # Sinal de consumo de energia elétrica
+│   └── resultados/
+│       ├── q1_cdma_hadamard.png      # Matriz de Hadamard, códigos dos usuários e sinais espalhados
+│       ├── q1_sinal_recebido_awgn.png# Sinal composto recebido no canal AWGN no tempo e na frequência
+│       ├── q1_ber_awgn.png           # Curva BER vs. variância do ruído AWGN no canal CDMA
+│       ├── q1_ber_distorcao.png      # Curva BER vs. variância de distorção do código no receptor
+│       ├── q3_onda_nao_estacionaria.png # Sinal não estacionário de teste e filtros da wavelet bior4.4
+│       ├── q3_dwt_bior44.png         # Decomposição DWT em 5 níveis com wavelet bior4.4
+│       ├── q4_sinal_espectro_leleccum.png # Sinal de consumo elétrico e densidade espectral
+│       ├── q4_dwt_db4.png            # Decomposição DWT em 5 níveis com wavelet db4
+│       └── q4_denoising_wavelet_vs_dft.png # Comparação de denoising: DWT (VisuShrink) vs. DFT
+└── aula-06/
     ├── codigo/
-    │   ├── pratica5.ipynb            # Notebook documentado e executado
-    │   └── pratica5.py               # Script modular de execução direta
+    │   ├── pratica6.ipynb            # Notebook documentado e executado
+    │   └── pratica6.py               # Script modular de execução direta
     ├── dados/
-    │   └── leleccum.mat              # Sinal de consumo de energia elétrica
+    │   └── handel.wav                # Áudio para modelagem e recuperação
     └── resultados/
-        ├── q1_cdma_hadamard.png      # Matriz de Hadamard, códigos dos usuários e sinais espalhados
-        ├── q1_sinal_recebido_awgn.png# Sinal composto recebido no canal AWGN no tempo e na frequência
-        ├── q1_ber_awgn.png           # Curva BER vs. variância do ruído AWGN no canal CDMA
-        ├── q1_ber_distorcao.png      # Curva BER vs. variância de distorção do código no receptor
-        ├── q3_onda_nao_estacionaria.png # Sinal não estacionário de teste e filtros da wavelet bior4.4
-        ├── q3_dwt_bior44.png         # Decomposição DWT em 5 níveis com wavelet bior4.4
-        ├── q4_sinal_espectro_leleccum.png # Sinal de consumo elétrico e densidade espectral
-        ├── q4_dwt_db4.png            # Decomposição DWT em 5 níveis com wavelet db4
-        └── q4_denoising_wavelet_vs_dft.png # Comparação de denoising: DWT (VisuShrink) vs. DFT
+        ├── q1_biquads_respostas_polos.png # Resposta em frequência e polos/zeros dos blocos básicos
+        ├── q1_efeito_r_seletividade.png   # Efeito do parâmetro r na seletividade e largura de banda
+        ├── q2_passa_faixas_cascata.png    # Passa-faixas em cascata (6k a 8k Hz) vs. ressonador simples
+        ├── q3_rejeita_faixas_paralelo.png # Rejeita-faixas em paralelo (1k a 4k Hz) vs. notch
+        ├── q4_quantizacao_direta_vs_sos.png # Sensibilidade e estabilidade sob quantização (Direta vs. SOS)
+        ├── q5a_sinal_contaminado_espectro.png # Sinal de áudio contaminado no tempo e na frequência
+        ├── q5c_filtros_recuperacao.png    # Resposta e polos/zeros do sistema de restauração em cascata
+        ├── q5d_audio_recuperado_comparacao.png # Comparação no tempo e frequência do áudio recuperado
+        └── q5g_quantizacao_audio_sos.png  # Impacto da quantização de coeficientes na restauração de áudio
 ```
 
 ---
@@ -235,6 +270,13 @@ procsim26/
 3. **Limitação de Heisenberg-Gabor e Resolução Multiescala:** Ao contrário da Transformada de Fourier tradicional (que descarta a informação temporal) e da STFT (que fixa uma janela rígida no plano tempo-frequência pelo limite de Heisenberg $\Delta t \cdot \Delta \omega \ge 1/2$), a Transformada Wavelet Discreta (DWT) emprega janelas com suporte temporal estreito para altas frequências e suporte temporal amplo para baixas frequências, mapeando sinais não-estacionários de forma multirresolução.
 4. **Localização Temporal em Decomposição DWT (bior4.4):** A análise multirresolução de Mallat com o banco de filtros da wavelet biorretogonal CDF 9/7 (`bior4.4`) em 5 níveis isola de forma desacoplada transitórios de alta frequência (pulsos impulsivos) nos primeiros níveis de detalhe ($D_1$ e $D_2$), enquanto as senoides e variações de baixa frequência concentram-se nas escalas mais grosseiras ($D_4, D_5$ e $A_5$).
 5. **Denoising por Wavelet (VisuShrink) vs. Corte na DFT:** No sinal de medição de consumo elétrico `leleccum.mat`, a aplicação do limiar universal de Donoho-Johnstone ($\lambda = \hat{\sigma}\sqrt{2\ln N}$) com limiarização suave (*soft thresholding*) sobre a base Daubechies-4 (`db4`) remove o ruído aditivo de fundo e preserva integralmente as bordas e picos acentuados de demanda. A filtragem comparativa por truncamento espectral na DFT atenua picos verdadeiros e gera artefatos oscilatórios espúrios (fenômeno de Gibbs) no domínio do tempo.
+
+### Aula 06 — Projeto de Filtros IIR
+1. **Blocos Básicos de 2ª Ordem e Efeito de $r$:** Os filtros biquad projetados por posicionamento de polos e zeros permitem controle direto da frequência central $\theta_c = 2\pi f_c/f_s$ e da largura de banda $BW_{3\text{dB}} \approx \frac{f_s}{\pi}(1-r)$. À medida que $r \to 1$, a seletividade $Q$ cresce vertiginosamente, estreitando a banda de transição às custas de uma menor margem de estabilidade e maior tempo de amortecimento da resposta ao impulso ($\tau \approx -1/\ln r$).
+2. **Síntese de Passa-Faixas em Cascata:** A associação em cascata de um bloco passa-altas ($f_{c1} = 6000\text{ Hz}$) e um passa-baixas ($f_{c2} = 8000\text{ Hz}$) forma um filtro passa-faixas de 4ª ordem com banda de passagem contínua e atenuação íngreme de 80 dB/década nas faixas de rejeição, superando amplamente o ressonador simples de 2ª ordem da Q1 que possui apenas um pico estreito de ganho.
+3. **Síntese de Rejeita-Faixas em Paralelo:** A soma em paralelo de um passa-baixas ($f_{c1} = 1000\text{ Hz}$) e um passa-altas ($f_{c2} = 4000\text{ Hz}$) cria um filtro de 4ª ordem com zeros de transmissão posicionados na faixa intermediária, gerando uma zona de rejeição ampla de $3000\text{ Hz}$ de extensão, diferentemente do filtro notch pontual que atua sobre uma única frequência.
+4. **Robustez dos Biquads sob Quantização (Efeito de Wilkinson):** Na Forma Direta de ordem 4, a hipersensibilidade das raízes de polinômios de ordem elevada faz com que pequenos erros de truncamento em ponto fixo ($b \le 8\text{ bits}$) desloquem os polos para fora do círculo unitário ($|p| \ge 1$), tornando o sistema instável. Já a implementação em seções de 2ª ordem (SOS) desacopla os polos em pares quadráticos locais onde $|p| = \sqrt{a_2}$, preservando a estabilidade e a integridade espectral mesmo sob forte quantização.
+5. **Recuperação de Áudio e Limitações da Filtragem Linear:** A cascata de 3 seções SOS (Notch em 100 Hz, Notch em 2000 Hz e Passa-Baixas em 3400 Hz) remove com precisão as interferências senoidais e reduz o ruído de fundo fora da banda do coro `handel.wav`. Na avaliação subjetiva, a fala e o canto recuperam inteligibilidade plena para $\sigma^2 \in \{0.01, 0.1\}$. Contudo, na faixa sobreposta à voz, a filtragem linear não consegue separar o ruído branco Gaussiano sem distorcer o sinal útil, demonstrando a necessidade de técnicas não-lineares sob ruídos intensos ($\sigma^2 = 1.0$).
 
 ---
 
