@@ -10,9 +10,10 @@ Repositório contendo os códigos e arquivos utilizados nas aulas práticas da d
 - **Aula 02** — *Amostragem, Reconstrução e Aliasing no Domínio da Frequência*
 - **Aula 03** — *Transformada z, Estabilidade, Filtros Inversos e Aproximações FIR*
 - **Aula 04** — *DFT e DCT: Resolução Espectral, Zero-Padding e Compressão de Sinais 1-D e 2-D*
-- **Aula 05** — *Transformada Wavelet Discreta: Códigos de Hadamard, DWT Multirresolução e Denoising*
-- **Aula 06** — *Projeto de Filtros IIR: Biquads, Cascata, Paralelo, Quantização e Filtragem de Áudio*
-- **Aula 07** — *Projeto de Filtros FIR: Método das Janelas, Derivação Analítica e Comparação com IIR*
+- **Aula 05** — *Transformada de Cossenos Discreta (DCT): Compressão de Áudio 1-D e Imagens 2-D em Blocos*
+- **Aula 06** — *Transformada Wavelet Discreta: Códigos de Hadamard, DWT Multirresolução e Denoising*
+- **Aula 07** — *Projeto de Filtros IIR: Biquads, Cascata, Paralelo, Quantização e Filtragem de Áudio*
+- **Aula 08** — *Projeto de Filtros FIR: Método das Janelas, Derivação Analítica e Comparação com IIR*
 
 ---
 
@@ -108,57 +109,75 @@ O notebook contém os gráficos integrados, formulações matemáticas completas
 
 ---
 
-### Execução da Aula 05 (Transformadas de Wavelets)
+### Execução da Aula 05 (Transformada de Cossenos Discreta — DCT)
 
 #### Opção A: Execução direta via script Python
 ```bash
 cd aula-05
 python codigo/pratica5.py
 ```
-O script executará todos os blocos das 4 questões e salvará automaticamente todos os gráficos na pasta `resultados/`.
+O script executará todos os experimentos das 3 questões (compressão 1-D de `handel.wav`, análise de energia 2-D e compressão em blocos de `sosias.jpg`) e salvará automaticamente todas as figuras na pasta `resultados/`.
 
 #### Opção B: Execução interativa via Jupyter Notebook
 ```bash
 cd aula-05
 jupyter notebook codigo/pratica5.ipynb
 ```
-O notebook contém os gráficos integrados, formulações matemáticas completas (incluindo a modelagem analítica de CDMA com códigos de Hadamard e degradação por distorção), visualizações dos bancos de filtros e discussões detalhadas sobre multirresolução e denoising.
+O notebook contém os gráficos integrados, formulações matemáticas completas, reprodutores interativos de áudio para avaliação subjetiva e discussões detalhadas das métricas de compressão.
 
 ---
 
-### Execução da Aula 06 (Projeto de Filtros IIR)
+### Execução da Aula 06 (Transformadas de Wavelets)
 
 #### Opção A: Execução direta via script Python
 ```bash
 cd aula-06
 python codigo/pratica6.py
 ```
-O script executará todos os blocos das 5 questões e salvará automaticamente todos os gráficos na pasta `resultados/`.
+O script executará todos os blocos das 4 questões e salvará automaticamente todas as 13 figuras na pasta `resultados/`.
 
 #### Opção B: Execução interativa via Jupyter Notebook
 ```bash
 cd aula-06
 jupyter notebook codigo/pratica6.ipynb
 ```
-O notebook contém os gráficos integrados, formulações matemáticas completas (projeto de biquads, análise de sensibilidade e estabilidade sob quantização em ponto fixo), reprodutores interativos de áudio e discussões aprofundadas.
+O notebook contém os gráficos integrados, formulações matemáticas completas em notação vetorial (CDMA com códigos de Hadamard e degradação por distorção), coeficientes e respostas dos bancos de filtros (`bior4.4` e `db4`), decomposições multiescala e análises de denoising.
 
 ---
 
-### Execução da Aula 07 (Projeto de Filtros FIR)
+### Execução da Aula 07 (Projeto de Filtros IIR)
 
 #### Opção A: Execução direta via script Python
 ```bash
 cd aula-07
 python codigo/pratica7.py
 ```
-O script executará todas as implementações próprias de projeto FIR das 3 questões e salvará automaticamente todas as 16 figuras na pasta `resultados/`.
+O script executará todos os blocos das 5 questões e salvará automaticamente todas as 12 figuras na pasta `resultados/`.
 
 #### Opção B: Execução interativa via Jupyter Notebook
 ```bash
 cd aula-07
 jupyter notebook codigo/pratica7.ipynb
 ```
-O notebook contém todas as rotinas implementadas do zero, derivações analíticas pela IDTFT, gráficos integrados, reprodutores de áudio e comparações diretas com os filtros IIR da Aula Prática 6.
+O notebook contém os gráficos integrados, funções de transferência completas, diagramas de polos e zeros sob quantização em ponto fixo (Forma Direta vs. SOS), reprodutores interativos de áudio e discussões aprofundadas.
+
+---
+
+### Execução da Aula 08 (Projeto de Filtros FIR)
+
+#### Opção A: Execução direta via script Python
+```bash
+cd aula-08
+python codigo/pratica8.py
+```
+O script executará todas as implementações próprias de projeto FIR das 3 questões e salvará automaticamente todas as 16 figuras na pasta `resultados/`.
+
+#### Opção B: Execução interativa via Jupyter Notebook
+```bash
+cd aula-08
+jupyter notebook codigo/pratica8.ipynb
+```
+O notebook contém todas as rotinas implementadas do zero, derivações analíticas pela IDTFT, gráficos integrados, reprodutores de áudio e comparações diretas com os filtros IIR.
 
 ---
 
@@ -227,39 +246,60 @@ procsim26/
 │   │   ├── pratica5.ipynb            # Notebook documentado e executado
 │   │   └── pratica5.py               # Script modular de execução direta
 │   ├── dados/
-│   │   └── leleccum.mat              # Sinal de consumo de energia elétrica
+│   │   ├── handel.wav                # Áudio para compressão 1-D (DFT vs. DCT)
+│   │   └── sosias.jpg                # Imagem para análise de energia e compressão em blocos
 │   └── resultados/
-│       ├── q1_cdma_hadamard.png      # Matriz de Hadamard, códigos dos usuários e sinais espalhados
-│       ├── q1_sinal_recebido_awgn.png# Sinal composto recebido no canal AWGN no tempo e na frequência
-│       ├── q1_ber_awgn.png           # Curva BER vs. variância do ruído AWGN no canal CDMA
-│       ├── q1_ber_distorcao.png      # Curva BER vs. variância de distorção do código no receptor
-│       ├── q3_onda_nao_estacionaria.png # Sinal não estacionário de teste e filtros da wavelet bior4.4
-│       ├── q3_dwt_bior44.png         # Decomposição DWT em 5 níveis com wavelet bior4.4
-│       ├── q4_sinal_espectro_leleccum.png # Sinal de consumo elétrico e densidade espectral
-│       ├── q4_dwt_db4.png            # Decomposição DWT em 5 níveis com wavelet db4
-│       └── q4_denoising_wavelet_vs_dft.png # Comparação de denoising: DWT (VisuShrink) vs. DFT
+│       ├── q1_metricas_compressao_1d.png # Coeficientes retidos, MSE vs. CR, SNR vs. CR e compactação 1-D
+│       ├── q1_comparacao_sinais_1d.png   # Formas de onda e erros para r in {99.5%, 99%, 90%, 75%, 50%}
+│       ├── q2_energia_dct_2d.png         # Espectro DCT 2-D e curva de concentração de energia
+│       ├── q3_imagens_comprimidas_blocos.png # Compressão em blocos 8x8 e 64x64 vs. imagem inteira
+│       ├── q3_zoom_artefatos_erros.png   # Zoom de blocagem vs. borramento e mapas de erro absoluto
+│       └── q3_metricas_blocos_mse_cr.png # Coeficientes necessários, MSE e PSNR vs. taxa de compressão
 ├── aula-06/
 │   ├── codigo/
 │   │   ├── pratica6.ipynb            # Notebook documentado e executado
 │   │   └── pratica6.py               # Script modular de execução direta
 │   ├── dados/
-│   │   └── handel.wav                # Áudio para modelagem e recuperação
+│   │   └── leleccum.mat              # Sinal real de consumo de energia elétrica
 │   └── resultados/
-│       ├── q1_biquads_respostas_polos.png # Resposta em frequência e polos/zeros dos blocos básicos
-│       ├── q1_efeito_r_seletividade.png   # Efeito do parâmetro r na seletividade e largura de banda
+│       ├── q1a_cdma_tempo_espectro.png   # Sinais originais, códigos de Hadamard, sinais espalhados e espectros
+│       ├── q1b_sinal_recebido_tempo_espectro.png # Sinal recebido y[n] no tempo e espectro sob AWGN
+│       ├── q1d_recuperacao_ber_awgn.png  # Recuperação vetorial e curva BER vs. sigma^2 no canal AWGN
+│       ├── q1f_recuperacao_ber_distorcao.png # Recuperação e curva BER sob distorção C_hat = C + W
+│       ├── q3a_sinal_nao_estacionario.png # Sinal não estacionário com 5 regimes e 5 pulsos transitórios
+│       ├── q3b_filtros_bior44.png        # Coeficientes e respostas dos filtros de análise/síntese bior4.4
+│       ├── q3c_dwt_5niveis_bior44.png    # Decomposição DWT de 5 estágios com escala normalizada
+│       ├── q4a_leleccum_tempo_espectro.png # Sinal leleccum.mat no domínio do tempo e espectro DFT
+│       ├── q4b_filtros_db4.png           # Coeficientes e respostas QMF da wavelet Daubechies-4 (db4)
+│       ├── q4c_dwt_detalhes_aproximacoes_db4.png # Detalhes D1..D5 e aproximações A1..A5 em cada escala
+│       ├── q4d_subfaixas_originais_vs_limiar.png # Comparação das subfaixas antes e após limiarização
+│       ├── q4d_variacao_limiar_reconstrucao.png # Variação do limiar de remoção de ruído na reconstrução
+│       └── q4e_denoising_wavelet_vs_dft.png # Comparação direta de denoising: Wavelet db4 vs. DFT
+├── aula-07/
+│   ├── codigo/
+│   │   ├── pratica7.ipynb            # Notebook documentado e executado
+│   │   └── pratica7.py               # Script modular de execução direta
+│   ├── dados/
+│   │   └── handel.wav                # Áudio para modelagem e recuperação com filtros IIR
+│   └── resultados/
+│       ├── q1_biquads_respostas_polos.png # Magnitude, fase e polos/zeros dos blocos básicos de 2ª ordem
+│       ├── q1_efeito_r_seletividade.png   # Variação de r, trajetória radial dos polos e resposta ao impulso
 │       ├── q2_passa_faixas_cascata.png    # Passa-faixas em cascata (6k a 8k Hz) vs. ressonador simples
 │       ├── q3_rejeita_faixas_paralelo.png # Rejeita-faixas em paralelo (1k a 4k Hz) vs. notch
-│       ├── q4_quantizacao_direta_vs_sos.png # Sensibilidade e estabilidade sob quantização (Direta vs. SOS)
+│       ├── q4_quantizacao_direta_vs_sos.png # Resposta em frequência sob quantização (Direta vs. SOS)
+│       ├── q4_quantizacao_polos_zeros.png # Diagramas de polos e zeros sob quantização (32 a 2 bits)
 │       ├── q5a_sinal_contaminado_espectro.png # Sinal de áudio contaminado no tempo e na frequência
-│       ├── q5c_filtros_recuperacao.png    # Resposta e polos/zeros do sistema de restauração em cascata
-│       ├── q5d_audio_recuperado_comparacao.png # Comparação no tempo e frequência do áudio recuperado
-│       └── q5g_quantizacao_audio_sos.png  # Impacto da quantização de coeficientes na restauração de áudio
-└── aula-07/
+│       ├── q5b_analise_espectral_interferencias.png # PSD de Welch e energia acumulada de handel.wav
+│       ├── q5c_filtros_recuperacao.png    # Funções individuais e cascata total do sistema restaurador
+│       ├── q5d_audio_recuperado_comparacao.png # Comparação temporal e espectral de x(t), y(t) e x_hat(t)
+│       ├── q5e_metricas_desempenho.png    # SNR e potência do ruído residual (MSE) por variância
+│       └── q5g_quantizacao_audio_sos.png  # Quantização de coeficientes (16 a 2 bits) e polos/zeros no áudio
+└── aula-08/
     ├── codigo/
-    │   ├── pratica7.ipynb            # Notebook documentado e executado
-    │   └── pratica7.py               # Implementação própria de filtros FIR (sem funções prontas)
+    │   ├── pratica8.ipynb            # Notebook documentado e executado
+    │   └── pratica8.py               # Implementação própria de filtros FIR (sem funções prontas)
     ├── dados/
-    │   └── handel.wav                # Áudio para modelagem, filtragem FIR e comparação com AP6
+    │   └── handel.wav                # Áudio para modelagem, filtragem FIR e comparação com IIR
     └── resultados/
         ├── q1_janelas_tempo_freq.png      # Comparação das 6 janelas no tempo e na frequência
         ├── q1a_passa_baixas_completo.png  # Respostas em frequência (dB, linear e fase) - Passa-baixas
@@ -273,7 +313,7 @@ procsim26/
         ├── q2a_escada_completo.png        # Síntese FIR para módulo ideal em escada de dois níveis
         ├── q2b_triangular_completo.png    # Síntese FIR para módulo ideal triangular
         ├── q2c_rampa_patamar_completo.png # Síntese FIR para módulo ideal rampa + patamar
-        ├── q3a_projeto_fir_vs_iir.png     # Sistema FIR projetado vs. cascata IIR da Aula 06
+        ├── q3a_projeto_fir_vs_iir.png     # Sistema FIR projetado vs. cascata IIR
         ├── q3b_tempo_espectro_comparacao.png # Sinais original, contaminado e recuperados (FIR vs. IIR)
         ├── q3c_metricas_fir_vs_iir.png    # Comparação de SNR e potência do ruído residual (MSE)
         └── q3e_quantizacao_fir_vs_iir.png # Quantização de coeficientes (2 a 16 bits): FIR vs. IIR
@@ -306,26 +346,27 @@ procsim26/
 4. **Concentração de Energia da DCT 2-D:** Em imagens naturais como `sosias.jpg`, a alta correlação espacial faz com que o coeficiente DC sozinho concentre mais de $50\%$ da energia total e apenas $30$ coeficientes ($0.004\%$ de $804.000$ pixels) concentrem $90\%$ da energia.
 5. **Compressão em Blocos (Modelo JPEG):** A subdivisão em blocos de $8 \times 8$ preserva detalhes locais e bordas com $\text{PSNR} \approx 26.92\text{ dB}$ retendo apenas $2.57\%$ dos coeficientes ($38.9\times$ de compressão). Aumentar o bloco para $64 \times 64$ gera borramento (*blurring*) e oscilações ao redor de contornos (*ringing*), enquanto compressões extremas com $r=50\%$ em $8 \times 8$ evidenciam artefatos de blocagem (*blocking artifacts*).
 
-### Aula 05 — Transformadas de Wavelets e CDMA
-1. **Multiplexação CDMA e Ortogonalidade de Hadamard:** A utilização de sequências ortogonais de Hadamard de comprimento $N_c = 8$ permite a transmissão síncrona simultânea de múltiplos usuários na mesma faixa espectral. Em canal ideal livre de ruído, a interferência de acesso múltiplo (MAI) é estritamente nula. O espalhamento espectral fornece um ganho de processamento $G_p = 8$ ($9.03\text{ dB}$), que reduz a variância do ruído Gaussiano branco na correlação por um fator de $8$, fazendo com que a BER siga rigorosamente a função analítica $P_e = Q(\sqrt{8/\sigma^2})$.
-2. **Degradação por Distorção de Código:** Quando a sequência de espalhamento sofre perturbação estocástica aditiva Gaussiana $\hat{\mathbf{C}} = \mathbf{C} + \mathbf{W}$, a ortogonalidade entre os usuários é perdida, reintroduzindo a interferência de acesso múltiplo. A derivação teórica demonstra que a variância efetiva do ruído na variável de decisão de cada usuário passa a valer $\sigma_{\eta}^2 = \frac{3}{8}\sigma^2$, resultando na BER teórica $P_e = Q\left(\sqrt{\frac{8}{3\sigma^2}}\right)$, perfeitamente confirmada pela simulação de Monte Carlo.
-3. **Limitação de Heisenberg-Gabor e Resolução Multiescala:** Ao contrário da Transformada de Fourier tradicional (que descarta a informação temporal) e da STFT (que fixa uma janela rígida no plano tempo-frequência pelo limite de Heisenberg $\Delta t \cdot \Delta \omega \ge 1/2$), a Transformada Wavelet Discreta (DWT) emprega janelas com suporte temporal estreito para altas frequências e suporte temporal amplo para baixas frequências, mapeando sinais não-estacionários de forma multirresolução.
-4. **Localização Temporal em Decomposição DWT (bior4.4):** A análise multirresolução de Mallat com o banco de filtros da wavelet biorretogonal CDF 9/7 (`bior4.4`) em 5 níveis isola de forma desacoplada transitórios de alta frequência (pulsos impulsivos) nos primeiros níveis de detalhe ($D_1$ e $D_2$), enquanto as senoides e variações de baixa frequência concentram-se nas escalas mais grosseiras ($D_4, D_5$ e $A_5$).
-5. **Denoising por Wavelet (VisuShrink) vs. Corte na DFT:** No sinal de medição de consumo elétrico `leleccum.mat`, a aplicação do limiar universal de Donoho-Johnstone ($\lambda = \hat{\sigma}\sqrt{2\ln N}$) com limiarização suave (*soft thresholding*) sobre a base Daubechies-4 (`db4`) remove o ruído aditivo de fundo e preserva integralmente as bordas e picos acentuados de demanda. A filtragem comparativa por truncamento espectral na DFT atenua picos verdadeiros e gera artefatos oscilatórios espúrios (fenômeno de Gibbs) no domínio do tempo.
+### Aula 05 — Transformada de Cossenos Discreta (DCT)
+1. **Compactação de Energia 1-D (DCT-II vs. DFT Hermitiana):** Em `handel.wav` ($N = 73.113$), preservando estritamente os pares conjugados Hermitianos $(k, N-k)$ na DFT, a extensão par implícita da DCT-II elimina descontinuidades de fronteira e exige menos escalares reais em todos os fatores $r \in \{99.5\%, 99.0\%, 90.0\%, 75.0\%, 50.0\%\}$ (por exemplo, $12.36\%$ dos coeficientes e $CR = 8.09\times$ na DCT contra $15.95\%$ e $CR = 6.27\times$ na DFT em $r = 90\%$), mantendo curva de MSE consistentemente inferior para uma mesma taxa de compressão.
+2. **Concentração de Energia da DCT 2-D em `sosias.jpg`:** Devido à forte correlação espacial entre pixels adjacentes, o coeficiente DC $X(0,0)$ concentra sozinho $71.15\%$ da energia total da imagem ($670 \times 1200$), enquanto apenas $30$ coeficientes ($0.004\%$) retêm $90\%$ da energia e $221$ coeficientes ($0.027\%$) retêm $95\%$.
+3. **Compressão em Blocos ($8 \times 8$ vs. $64 \times 64$) vs. Imagem Inteira:** Na imagem inteira, reter $50\%$ da energia preserva apenas o único coeficiente DC ($\text{PSNR} = 9.41\text{ dB}$), destruindo toda a informação espacial. A subdivisão em blocos de $8 \times 8$ (padrão JPEG) adapta a retenção à variância local, alcançando $\text{PSNR} = 27.06\text{ dB}$ com $2.52\%$ dos coeficientes ($CR = 39.7\times$) em $r = 95\%$. Em compressão severa ($r = 50\%$), blocos de $8 \times 8$ exibem efeito de blocagem (*blocking*, $\text{PSNR} = 22.00\text{ dB}$), porém preservam muito melhor a fisionomia do que blocos de $64 \times 64$, que sofrem borramento intenso e *ringing* ($\text{PSNR} = 14.39\text{ dB}$).
 
-### Aula 06 — Projeto de Filtros IIR
-1. **Blocos Básicos de 2ª Ordem e Efeito de $r$:** Os filtros biquad projetados por posicionamento de polos e zeros permitem controle direto da frequência central $\theta_c = 2\pi f_c/f_s$ e da largura de banda $BW_{3\text{dB}} \approx \frac{f_s}{\pi}(1-r)$. À medida que $r \to 1$, a seletividade $Q$ cresce vertiginosamente, estreitando a banda de transição às custas de uma menor margem de estabilidade e maior tempo de amortecimento da resposta ao impulso ($\tau \approx -1/\ln r$).
-2. **Síntese de Passa-Faixas em Cascata:** A associação em cascata de um bloco passa-altas ($f_{c1} = 6000\text{ Hz}$) e um passa-baixas ($f_{c2} = 8000\text{ Hz}$) forma um filtro passa-faixas de 4ª ordem com banda de passagem contínua e atenuação íngreme de 80 dB/década nas faixas de rejeição, superando amplamente o ressonador simples de 2ª ordem da Q1 que possui apenas um pico estreito de ganho.
-3. **Síntese de Rejeita-Faixas em Paralelo:** A soma em paralelo de um passa-baixas ($f_{c1} = 1000\text{ Hz}$) e um passa-altas ($f_{c2} = 4000\text{ Hz}$) cria um filtro de 4ª ordem com zeros de transmissão posicionados na faixa intermediária, gerando uma zona de rejeição ampla de $3000\text{ Hz}$ de extensão, diferentemente do filtro notch pontual que atua sobre uma única frequência.
-4. **Robustez dos Biquads sob Quantização (Efeito de Wilkinson):** Na Forma Direta de ordem 4, a hipersensibilidade das raízes de polinômios de ordem elevada faz com que pequenos erros de truncamento em ponto fixo ($b \le 8\text{ bits}$) desloquem os polos para fora do círculo unitário ($|p| \ge 1$), tornando o sistema instável. Já a implementação em seções de 2ª ordem (SOS) desacopla os polos em pares quadráticos locais onde $|p| = \sqrt{a_2}$, preservando a estabilidade e a integridade espectral mesmo sob forte quantização.
-5. **Recuperação de Áudio e Limitações da Filtragem Linear:** A cascata de 3 seções SOS (Notch em 100 Hz, Notch em 2000 Hz e Passa-Baixas em 3400 Hz) remove com precisão as interferências senoidais e reduz o ruído de fundo fora da banda do coro `handel.wav`. Na avaliação subjetiva, a fala e o canto recuperam inteligibilidade plena para $\sigma^2 \in \{0.01, 0.1\}$. Contudo, na faixa sobreposta à voz, a filtragem linear não consegue separar o ruído branco Gaussiano sem distorcer o sinal útil, demonstrando a necessidade de técnicas não-lineares sob ruídos intensos ($\sigma^2 = 1.0$).
+### Aula 06 — Transformadas de Wavelets e CDMA
+1. **Multiplexação CDMA e Ortogonalidade de Hadamard:** A utilização de sequências ortogonais de Hadamard de comprimento $N_c = 8$ espalha o espectro do sinal banda-base por um fator de $8$ e permite a transmissão síncrona de múltiplos usuários com interferência de múltiplo acesso (MAI) nula. O ganho de processamento $G_p = 8$ ($9.03\text{ dB}$) reduz a variância do ruído AWGN pós-correlação para $\sigma^2/8$, resultando em $P_e = Q(\sqrt{8/\sigma^2})$.
+2. **Degradação por Distorção de Código ($\hat{\mathbf{C}} = \mathbf{C} + \mathbf{W}$):** A perturbação estocástica nos códigos do receptor quebra a ortogonalidade mútua e acopla a energia dos $K = 3$ usuários ativos ($\|\mathbf{y}_n\|^2 = 24$), elevando a variância na variável de decisão para $\frac{3}{8}\sigma^2$ e deslocando a BER para $P_e = Q(\sqrt{8/(3\sigma^2)})$.
+3. **Localização Tempo-Frequência em Sinais Não Estacionários (`bior4.4`):** O banco biorretogonal de fase linear CDF 9/7 (`bior4.4`, filtros de $9$ e $7$ coeficientes não-nulos) em $5$ estágios isola os pulsos impulsivos estreitos em $D_1$ nos instantes exatos de ocorrência, separa o pulso largo ($n = 372$) em $D_3$ e distribui os cinco regimes senoidais progressivamente entre $D_2, D_3, D_4, D_5$ e $A_5$ com reconstrução perfeita ($\text{MSE} \approx 4.3 \times 10^{-24}$).
+4. **Denoising Multiescala em `leleccum.mat` (`db4` vs. DFT):** A decomposição em $5$ níveis com Daubechies-4 (`db4`) evidencia a suavização progressiva nos canais passa-baixas $A_1..A_5$ e o isolamento de bordas e ruído em $D_1..D_5$. A limiarização de Donoho-Johnstone ($\lambda_U = 7.64$) anula $88.96\%$ dos coeficientes ruidosos de detalhe preservando integralmente picos e degraus abruptos de carga, ao passo que a limiarização na DFT amortece picos reais e introduz severas oscilações de Gibbs.
 
-### Aula 07 — Projeto de Filtros FIR
-1. **Síntese pelo Método das Janelas e Fenômeno de Gibbs:** A multiplicação temporal $h[n] = h_d[n] w[n]$ corresponde à convolução periódica entre o módulo ideal e o espectro da janela. A ordem $M \in \{20, 50, 100\}$ governa inversamente a largura de transição ($\Delta\omega \propto 1/M$), enquanto o formato da janela determina a atenuação na faixa de rejeição: da janela retangular ($A_s \approx -21\text{ dB}$, com *overshoot* constante de Gibbs de $\approx 9\%$) até Hamming ($-53\text{ dB}$) e Blackman ($-74\text{ dB}$, ao custo de um lóbulo principal $3\times$ mais largo). Verifica-se também a distinção entre as janelas Triangular (bordas não-nulas) e Bartlett ($w[0]=w[M]=0$, reduzindo a ordem efetiva em $2$).
-2. **Fase Linear Tipo I e Constelação Recíproca de Zeros:** Com $M$ par e simetria $h[n] = h[M-n]$, todos os filtros apresentam atraso de grupo constante $\tau_g = M/2$ amostras, todos os polos fixos na origem $z=0$ (estabilidade incondicional) e zeros fora do círculo unitário dispostos em quartetos conjugados recíprocos $(r e^{\pm j\theta}, r^{-1} e^{\pm j\theta})$.
-3. **Respostas Ideais Arbitrárias e Continuidade Espectral:** Na síntese de módulos em partes via IDTFT, respostas com descontinuidades de salto (escada na Q2a e corte em $\pi/2$ na Q2c) decaem em $\mathcal{O}(1/|n|)$ e exibem oscilações de Gibbs na janela retangular; em contrapartida, o módulo triangular contínuo (Q2b) possui resposta ao impulso em $\text{sinc}^2$ com decaimento $\mathcal{O}(1/n^2)$, eliminando completamente o fenômeno de Gibbs mesmo sem janelamento suave ($\text{RMSE} = 0.00057$ em $M=100$).
-4. **Restauração de Áudio FIR vs. IIR (AP6):** A cascata de 3 filtros FIR de ordem $100$ com janela de Hamming elevou a SNR de $+4.36\text{ dB}$ para $+7.96\text{ dB}$ ($\Delta\text{SNR} = +3.60\text{ dB}$ em $\sigma^2 = 0.01$), superando os $+5.24\text{ dB}$ da cascata IIR da Aula 06 graças à preservação exata da fase da forma de onda e ao ganho plano unitário sem picos de ressonância, em troca de maior custo computacional ($301$ coeficientes equivalentes contra $15$ nos biquads IIR).
-5. **Imunidade à Instabilidade sob Quantização Severa:** Enquanto os filtros IIR da Aula 06 tornaram-se instáveis ($|p| \ge 1$) em $4$ e $2\text{ bits}$, os filtros FIR mantiveram todos os polos cravados em $z=0$ e fase estritamente linear para qualquer resolução $b \in \{2, 4, 8, 16\}\text{ bits}$, operando sem perda perceptível em $8\text{ bits}$ ($\text{SNR} = +7.96\text{ dB}$) e permanecendo estáveis até o caso extremo de $2\text{ bits}$.
+### Aula 07 — Projeto de Filtros IIR
+1. **Blocos Básicos de 2ª Ordem e Efeito de $r$:** Os filtros biquad projetados por posicionamento de polos e zeros permitem controle direto da frequência central $\theta_c = 2\pi f_c/f_s$ e da largura de banda $BW_{3\text{dB}} \approx \frac{f_s}{\pi}(1-r)$. À medida que $r \to 1$, a seletividade $Q$ cresce vertiginosamente, estreitando a banda de transição às custas de menor margem de estabilidade ($1-r$) e maior tempo de amortecimento ($\tau \approx -1/\ln r$).
+2. **Síntese de Passa-Faixas em Cascata e Rejeita-Faixas em Paralelo:** A cascata de 4ª ordem ($\text{HP}_{6\text{k}} \cdot \text{LP}_{8\text{k}}$) delimita uma faixa passante bem definida superior ao ressonador simples de 2ª ordem, enquanto a associação em paralelo ($\text{LP}_{1\text{k}} + \text{HP}_{4\text{k}}$) posiciona zeros de transmissão na faixa intermediária para rejeitar $3\text{ kHz}$ de largura, ao contrário do filtro *notch* pontual.
+3. **Sensibilidade Numérica e Polos sob Quantização:** Os diagramas de polos e zeros para $b \in \{32, 16, 8, 4, 2\}\text{ bits}$ comprovam a hipersensibilidade algébrica de polinômios de ordem mais alta (efeito de Wilkinson) na Forma Direta em comparação à fatoração modular em seções de 2ª ordem (SOS).
+4. **Recuperação de Áudio em Cascata SOS:** A cascata de 3 seções SOS (Notch em $100\text{ Hz}$, Notch em $2000\text{ Hz}$ e Passa-Baixas em $3400\text{ Hz}$) elimina as raias tonais e atenua o ruído fora da banda vocal, elevando a SNR para $+5.24\text{ dB}$ em $\sigma^2 = 0.01$, limitada fundamentalmente pela parcela de ruído branco sobreposta ao espectro da voz.
+
+### Aula 08 — Projeto de Filtros FIR
+1. **Síntese pelo Método das Janelas e Fenômeno de Gibbs:** A multiplicação temporal $h[n] = h_d[n] w[n]$ corresponde à convolução periódica entre o módulo ideal e o espectro da janela. A ordem $M \in \{20, 50, 100\}$ governa inversamente a largura de transição ($\Delta\omega \propto 1/M$), enquanto o formato da janela determina a atenuação na faixa de rejeição: da janela retangular ($A_s \approx -21\text{ dB}$, com *overshoot* constante de Gibbs de $\approx 9\%$) até Hamming ($-53\text{ dB}$) e Blackman ($-74\text{ dB}$), distinguindo-se também as janelas Triangular (bordas não-nulas) e Bartlett ($w[0]=w[M]=0$).
+2. **Fase Linear Tipo I e Respostas Ideais em Partes:** Com $M$ par e simetria $h[n] = h[M-n]$, todos os filtros possuem atraso de grupo constante $\tau_g = M/2$, polos exclusivos em $z=0$ e zeros recíprocos conjugados. Enquanto respostas com descontinuidades de salto (Q2a e corte em $\pi/2$ na Q2c) exibem oscilações de Gibbs na janela retangular, o módulo triangular contínuo (Q2b) possui $h_d[n] \propto \text{sinc}^2$ com decaimento $\mathcal{O}(1/n^2)$, eliminando o fenômeno de Gibbs ($\text{RMSE} = 0.00057$ em $M=100$).
+3. **Restauração de Áudio FIR vs. IIR e Imunidade sob Quantização:** A cascata de 3 filtros FIR de ordem $100$ (Hamming) elevou a SNR de $+4.36\text{ dB}$ para $+7.96\text{ dB}$ ($\Delta\text{SNR} = +3.60\text{ dB}$ em $\sigma^2 = 0.01$), superando os $+5.24\text{ dB}$ da cascata IIR graças à preservação exata da fase linear e ao ganho plano sem ressonância, além de manter estabilidade BIBO incondicional (polos fixos em $z=0$) em todas as resoluções $b \in \{2, 4, 8, 16\}\text{ bits}$.
 
 ---
 
